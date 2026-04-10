@@ -1,0 +1,48 @@
+<mat-card appearance="outlined">
+  <mat-card-header class="justify-between">
+    @let weathercode = weatherResource.value()?.current_weather?.weathercode;
+    @if (weathercode && weathercode === 0) {
+      <img mat-card-avatar src="./sun.svg"\>
+    } @else if (weathercode && weathercode > 0 && weathercode <= 3) {
+      <img mat-card-avatar src="./cloud.svg"\>
+    } @else if (weathercode && [51, 61,63,65, 80,81,82].includes(weathercode)) {
+      <img mat-card-avatar src="./cloud-rain.svg"\>
+    } @else if (weathercode && weathercode === 53) {
+      <img mat-card-avatar src="./cloud-bolt.svg"\>
+    } @else if (weathercode && weathercode === 55) {
+      <img mat-card-avatar src="./cloud-storm.svg"\>
+    }
+    
+    <mat-card-title>{{ cityRefs() | titlecase }}</mat-card-title>
+    <button matButton (click)="removeElement()">Rimuovi</button>
+  </mat-card-header>
+  <mat-card-content>
+    @if (weatherResource.hasValue()) {
+      @let currentWeather = weatherResource.value().current_weather;
+      @let currentWeatherUnit = weatherResource.value().current_weather_units;
+      <mat-list role="list">
+        <mat-list-item role="listitem">
+          Ultimo Aggiornamento: {{ currentWeather?.time | date:'long' }}
+        </mat-list-item>
+        <mat-list-item role="listitem">
+          Temperatura: {{ currentWeather?.temperature }} {{ currentWeatherUnit?.temperature }}
+        </mat-list-item>
+        <mat-list-item role="listitem">
+          Vento {{ currentWeather?.windspeed }} {{ currentWeatherUnit?.windspeed }}
+        </mat-list-item>
+        <mat-list-item role="listitem">
+          Direzione del vento {{ currentWeather?.winddirection }} {{ currentWeatherUnit?.winddirection }}
+        </mat-list-item>
+      </mat-list>
+    }
+  </mat-card-content>
+  <mat-card-actions>
+    <mat-form-field>
+      <mat-label>Città</mat-label>
+      <input matInput type="text" [(ngModel)]="input">
+    </mat-form-field>
+    <button matButton (click)="loadWeather()">
+      Refresh
+    </button>
+  </mat-card-actions>
+</mat-card>

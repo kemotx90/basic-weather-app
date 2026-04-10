@@ -1,0 +1,9 @@
+<div class="flex flex-wrap gap-[12px]">
+    @for (ele of cityNumber(); track $index ) {
+    <app-weather class="flex" (remove)="removeCity()"></app-weather>
+    }
+
+    <mat-card class="flex justify-center items-center">
+        <button matButton (click)="addCity()" class="flex-grow">Aggiungi elemento</button>
+    </mat-card>
+</div>
